@@ -82,6 +82,27 @@ pages/
 
 本地覆盖请写入被 Git 忽略的 `.env.local`。
 
+## API 响应约定
+
+所有接口使用统一响应结构：
+
+```ts
+type ApiResponse<TData> = {
+  code: string
+  message: string
+  data: TData
+  traceId: string
+}
+```
+
+- 成功业务码固定为 `0000`，`request<TData>()` 会校验响应并直接返回 `data`。
+- HTTP 非 2xx、非成功业务码和非法响应格式统一抛出 `ApiError`。
+- 调用方应使用 `status` 和 `code` 判断错误类型，`message` 只用于展示。
+- `ApiError.traceId` 用于关联服务端日志和问题排查。
+- 每次请求自动生成合法的 `X-Request-Id`，也允许调用方显式覆盖。
+- Web Access Token 只保存在内存中，通过 `setAccessToken()` 和 `clearAccessToken()` 管理。
+- 请求默认启用凭证模式；刷新接口会读取 `coal_dispatch_csrf` Cookie 并发送 `X-CSRF-Token`。
+
 ## 扩展建议
 
 - 新页面放入 `src/pages`，并在 `src/app/router.tsx` 注册。
