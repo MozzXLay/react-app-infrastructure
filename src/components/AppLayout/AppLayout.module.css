@@ -1,0 +1,53 @@
+.layout {
+  min-height: 100%;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+.brand,
+.themeButton {
+  color: #fff;
+}
+
+.logo {
+  color: #69b1ff;
+  font-size: 24px;
+}
+
+.navigation {
+  min-width: 220px;
+}
+
+.navigation :global(.ant-menu) {
+  flex: 1;
+  min-width: 100px;
+}
+
+.content {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-block: 48px;
+}
+
+.footer {
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .brand {
+    display: none;
+  }
+
+  .navigation {
+    min-width: 160px;
+  }
+
+  .content {
+    padding-block: 24px;
+  }
+}

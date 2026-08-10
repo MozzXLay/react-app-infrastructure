@@ -1,0 +1,33 @@
+.page {
+  display: flex;
+  width: 100%;
+}
+
+.hero {
+  max-width: 780px;
+  padding-block: 24px;
+}
+
+.lead {
+  max-width: 680px;
+  font-size: 18px;
+}
+
+.card {
+  height: 100%;
+}
+
+.card :global(.ant-typography) {
+  margin-bottom: 0;
+}
+
+.icon {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  color: #1677ff;
+  font-size: 22px;
+  background: #e6f4ff;
+  border-radius: 10px;
+  place-items: center;
+}
